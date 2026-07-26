@@ -1,0 +1,160 @@
+---
+---
+
+<section id="contact" class="contact">
+  <div class="container contact__inner">
+    <div class="contact__intro">
+      <span class="eyebrow"><span class="bracket">&lt;</span>contact<span class="bracket">/&gt;</span></span>
+      <h2 class="contact__title">Laten we praten over je project</h2>
+      <p class="contact__text">
+        Vertel kort waar je aan denkt en ik neem binnen één werkdag contact op.
+        Geen verplichtingen, gewoon een eerlijk gesprek over wat mogelijk is.
+      </p>
+
+      <div class="contact__detail">
+        <span class="contact__detail-label">E-mail</span>
+        <a href="mailto:hallo@xandr.dev">hallo@xandr.dev</a>
+      </div>
+    </div>
+
+    <form id="contact-form" class="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Naam</label>
+        <input type="text" id="name" name="name" required autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="message">Vertel over je project</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary contact-form__submit">Versturen</button>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact__inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+  }
+
+  .contact__title {
+    font-size: 32px;
+    margin-bottom: 16px;
+    max-width: 400px;
+  }
+
+  .contact__text {
+    display: block;
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  .contact__detail {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .contact__detail-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .contact__detail a {
+    color: var(--color-accent-solid);
+    font-size: 16px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .field input,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--color-accent-start);
+    box-shadow: 0 0 0 3px rgba(46, 158, 247, 0.15);
+  }
+
+  .contact-form__submit {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .form-status {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    min-height: 20px;
+  }
+
+  .form-status.is-success { color: #0F766E; }
+  .form-status.is-error { color: #B91C1C; }
+
+  @media (max-width: 860px) {
+    .contact__inner { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      if (status) {
+        status.textContent = 'Vul alle velden correct in voordat je verstuurt.';
+        status.className = 'form-status is-error';
+      }
+      return;
+    }
+
+    // Placeholder: hier koppel je later een echte backend of formulier-service
+    // (bv. Formspree, Netlify Forms, of een Cloudflare Function) aan.
+    if (status) {
+      status.textContent = 'Bedankt! Je bericht is verstuurd — ik neem snel contact op.';
+      status.className = 'form-status is-success';
+    }
+    form.reset();
+  });
+</script>

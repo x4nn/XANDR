@@ -1,0 +1,89 @@
+---
+---
+
+<section class="hero">
+  <div class="hero__glyph" aria-hidden="true">X</div>
+
+  <div class="container hero__inner">
+    <span class="eyebrow"><span class="bracket">&lt;</span>websites &amp; software<span class="bracket">/&gt;</span></span>
+
+    <h1 class="hero__title">
+      Digitale producten die<br />
+      <span class="hero__title--accent">gewoon werken.</span>
+    </h1>
+
+    <p class="hero__subtitle">
+      Xandr bouwt snelle, betaalbare websites en software op maat voor
+      zelfstandigen en kleine bedrijven — van eerste idee tot livegang.
+    </p>
+
+    <div class="hero__actions">
+      <a href="#contact" class="btn btn-primary">Start een project</a>
+      <a href="#portfolio" class="btn btn-secondary">Bekijk werk</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  .hero__glyph {
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 420px;
+    line-height: 1;
+    color: transparent;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0.06;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    max-width: 680px;
+  }
+
+  .hero__title {
+    font-size: 52px;
+    color: var(--color-text);
+  }
+
+  .hero__title--accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero__subtitle {
+    display: block;
+    margin-top: 24px;
+    font-size: 18px;
+    color: var(--color-text-secondary);
+    max-width: 520px;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  @media (max-width: 640px) {
+    .hero__title { font-size: 36px; }
+    .hero__glyph { font-size: 260px; top: -40px; right: -40px; }
+    .hero__actions { flex-direction: column; }
+    .hero__actions .btn { width: 100%; }
+  }
+</style>

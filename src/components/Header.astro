@@ -1,0 +1,165 @@
+---
+const navItems = [
+  { label: 'Diensten', href: '#diensten' },
+  { label: 'Over mij', href: '#over-mij' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="logo" aria-label="Xandr — home">
+      <span class="logo__mark">X</span>
+      <span class="logo__text">Xandr</span>
+    </a>
+
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <ul class="nav__list">
+        {navItems.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="#contact" class="btn btn-primary header__cta">Start een project</a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu openen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobiele navigatie" hidden>
+    <ul>
+      {navItems.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+      <li><a href="#contact" class="btn btn-primary" style="margin-top: 8px;">Start een project</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(248, 250, 252, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo__mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--gradient-accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .logo__text {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--color-text);
+  }
+
+  .nav__list {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__list a {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  .nav__list a:hover {
+    color: var(--color-accent-solid);
+  }
+
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: var(--color-text);
+    padding: 4px;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .mobile-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 16px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mobile-nav a {
+    font-size: 15px;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 780px) {
+    .nav, .header__cta { display: none; }
+    .nav-toggle { display: block; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = mobileNav?.hasAttribute('hidden') === false;
+    if (isOpen) {
+      mobileNav?.setAttribute('hidden', '');
+      toggle.setAttribute('aria-expanded', 'false');
+    } else {
+      mobileNav?.removeAttribute('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Sluit mobiel menu bij klikken op een link
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileNav.setAttribute('hidden', '');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

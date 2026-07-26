@@ -1,0 +1,119 @@
+---
+const projects = [
+  {
+    name: 'Project Alpha',
+    description: 'Landingpagina voor een lokale dienstverlener met online boekingssysteem.',
+    type: 'Website',
+  },
+  {
+    name: 'Project Beta',
+    description: 'Intern dashboard voor voorraadbeheer, gebouwd op maat voor een webshop.',
+    type: 'Software',
+  },
+  {
+    name: 'Project Gamma',
+    description: 'Herbouw van een verouderde bedrijfswebsite naar een snel, modern platform.',
+    type: 'Website',
+  },
+  {
+    name: 'Project Delta',
+    description: 'Integratie tussen twee bestaande systemen om handmatig werk te elimineren.',
+    type: 'Solutions',
+  },
+];
+---
+
+<section id="portfolio" class="portfolio">
+  <div class="container">
+    <span class="eyebrow"><span class="bracket">&lt;</span>portfolio<span class="bracket">/&gt;</span></span>
+    <h2 class="portfolio__title">Recent werk</h2>
+    <p class="portfolio__intro">
+      Vervang deze placeholders door screenshots en beschrijvingen van je eigen projecten.
+    </p>
+
+    <div class="portfolio__grid">
+      {projects.map((project) => (
+        <div class="project-card">
+          <div class="project-card__thumb" aria-hidden="true"></div>
+          <div class="project-card__body">
+            <span class="project-card__type">{project.type}</span>
+            <h3 class="project-card__name">{project.name}</h3>
+            <p class="project-card__description">{project.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio__title {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .portfolio__intro {
+    display: block;
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    margin-bottom: 48px;
+    max-width: 480px;
+  }
+
+  .portfolio__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--color-accent-start);
+  }
+
+  .project-card__thumb {
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #E6F1FB, #F8FAFC);
+    position: relative;
+  }
+
+  .project-card__thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 30% 30%, rgba(46, 158, 247, 0.15), transparent 60%);
+  }
+
+  .project-card__body {
+    padding: 24px 24px 28px;
+  }
+
+  .project-card__type {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-accent-solid);
+  }
+
+  .project-card__name {
+    font-size: 19px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+
+  .project-card__description {
+    font-size: 14.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .portfolio__grid { grid-template-columns: 1fr; }
+  }
+</style>

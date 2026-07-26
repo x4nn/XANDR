@@ -1,0 +1,103 @@
+---
+const services = [
+  {
+    title: 'Websites',
+    description:
+      'Landingpagina\'s, portfolio- en bedrijfswebsites die snel laden en goed scoren in Google. Gebouwd op moderne, onderhoudbare technologie.',
+    tags: ['Astro', 'SEO', 'Responsive'],
+  },
+  {
+    title: 'Software op maat',
+    description:
+      'Interne tools, dashboards en webapplicaties afgestemd op jouw workflow — van eerste prototype tot een stabiel product.',
+    tags: ['Web apps', 'Dashboards', 'Automatisering'],
+  },
+  {
+    title: 'Solutions',
+    description:
+      'Advies en implementatie voor specifieke technische vraagstukken: integraties, migraties of een frisse blik op een bestaand systeem.',
+    tags: ['Integraties', 'Consulting', 'Onderhoud'],
+  },
+];
+---
+
+<section id="diensten" class="services">
+  <div class="container">
+    <span class="eyebrow"><span class="bracket">&lt;</span>diensten<span class="bracket">/&gt;</span></span>
+    <h2 class="services__title">Waar ik je mee kan helpen</h2>
+
+    <div class="services__grid">
+      {services.map((service) => (
+        <div class="service-card">
+          <h3 class="service-card__title">{service.title}</h3>
+          <p class="service-card__description">{service.description}</p>
+          <ul class="service-card__tags">
+            {service.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__title {
+    font-size: 32px;
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .service-card:hover {
+    border-color: var(--color-accent-start);
+    transform: translateY(-2px);
+  }
+
+  .service-card__title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .service-card__description {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+  .service-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+  }
+
+  .service-card__tags li {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-accent-solid);
+    background: rgba(46, 158, 247, 0.08);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  @media (max-width: 900px) {
+    .services__grid { grid-template-columns: 1fr; }
+  }
+</style>
