@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config/site';
 ---
 
 <section id="contact" class="contact">
@@ -7,13 +8,13 @@
       <span class="eyebrow"><span class="bracket">&lt;</span>contact<span class="bracket">/&gt;</span></span>
       <h2 class="contact__title">Laten we praten over je project</h2>
       <p class="contact__text">
-        Vertel kort waar je aan denkt en ik neem binnen één werkdag contact op.
+        Vertel kort waar je aan denkt en ik neem zo snel mogelijk contact op.
         Geen verplichtingen, gewoon een eerlijk gesprek over wat mogelijk is.
       </p>
 
       <div class="contact__detail">
         <span class="contact__detail-label">E-mail</span>
-        <a href="mailto:hallo@xandr.dev">hallo@xandr.dev</a>
+        <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
       </div>
     </div>
 

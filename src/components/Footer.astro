@@ -1,15 +1,17 @@
 ---
+import { siteConfig } from '../config/site';
+import logo from '../assets/XANDR-logoT-mini.png';
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="container footer__inner">
     <a href="#" class="footer__logo">
-      <span class="footer__mark">X</span>
-      <span>Xandr</span>
+      <img src={logo.src} alt="Xandr logo" class="logo__img" />
     </a>
 
-    <p class="footer__copy">© {year} Xandr. Websites, software & solutions.</p>
+    <p class="footer__copy">© {year} {siteConfig.companyName}. Websites, software & solutions.</p>
 
     <div class="footer__links">
       <a href="#diensten">Diensten</a>
@@ -73,6 +75,12 @@ const year = new Date().getFullYear();
 
   .footer__links a:hover {
     color: var(--color-accent-solid);
+  }
+
+  .logo__img {
+    height: 32px;
+    width: auto;
+    display: block;
   }
 
   @media (max-width: 640px) {

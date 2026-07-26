@@ -1,4 +1,7 @@
 ---
+import { siteConfig } from '../config/site';
+import logo from '../assets/XANDR-logoT-mini.png';
+
 const navItems = [
   { label: 'Diensten', href: '#diensten' },
   { label: 'Over mij', href: '#over-mij' },
@@ -9,20 +12,19 @@ const navItems = [
 
 <header class="header">
   <div class="container header__inner">
-    <a href="#" class="logo" aria-label="Xandr — home">
-      <span class="logo__mark">X</span>
-      <span class="logo__text">Xandr</span>
+    <a href="#" aria-label="Xandr — home">
+      <img src={logo.src} alt="Xandr logo" class="logo__img" />
     </a>
 
     <nav class="nav" aria-label="Hoofdnavigatie">
       <ul class="nav__list">
-        {navItems.map((item) => (
+        {siteConfig.nav.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
-    <a href="#contact" class="btn btn-primary header__cta">Start een project</a>
+    <a href="#contact" class="btn btn-primary header__cta">Contacteer me</a>
 
     <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu openen">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -132,6 +134,12 @@ const navItems = [
   .mobile-nav a {
     font-size: 15px;
     color: var(--color-text);
+  }
+
+  .logo__img {
+    height: 32px;
+    width: auto;
+    display: block;
   }
 
   @media (max-width: 780px) {

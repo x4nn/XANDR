@@ -1,4 +1,6 @@
 ---
+import Project from './PortfolioProject.astro';
+
 const projects = [
   {
     name: 'Project Alpha',
@@ -33,11 +35,14 @@ const projects = [
 
     <div class="portfolio__grid">
       {projects.map((project) => (
-        <div class="project-card">
-          <div class="project-card__thumb" aria-hidden="true"></div>
-          <div class="project-card__body">
-            <span class="project-card__type">{project.type}</span>
-            <h3 class="project-card__name">{project.name}</h3>
+        <Project name={project.name} description={project.description} type={project.type} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio__title {
             <p class="project-card__description">{project.description}</p>
           </div>
         </div>
@@ -66,52 +71,7 @@ const projects = [
     gap: 24px;
   }
 
-  .project-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: border-color 0.15s ease;
-  }
-
-  .project-card:hover {
-    border-color: var(--color-accent-start);
-  }
-
-  .project-card__thumb {
-    aspect-ratio: 16 / 9;
-    background: linear-gradient(135deg, #E6F1FB, #F8FAFC);
-    position: relative;
-  }
-
-  .project-card__thumb::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle at 30% 30%, rgba(46, 158, 247, 0.15), transparent 60%);
-  }
-
-  .project-card__body {
-    padding: 24px 24px 28px;
-  }
-
-  .project-card__type {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-accent-solid);
-  }
-
-  .project-card__name {
-    font-size: 19px;
-    margin-top: 8px;
-    margin-bottom: 10px;
-  }
-
-  .project-card__description {
-    font-size: 14.5px;
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-  }
+  
 
   @media (max-width: 720px) {
     .portfolio__grid { grid-template-columns: 1fr; }
