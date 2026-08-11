@@ -1,0 +1,21 @@
+backend:
+  name: github
+  repo: x4nn/XANDR
+  branch: main
+  base_url: https://website.infoo-xandr.workers.dev
+  auth_endpoint: api/auth
+
+media_folder: "public/images/self-img-service/uploads"
+public_folder: "/images/self-img-service/uploads"
+
+collections:
+  - name: "self_img_service_gallery"
+    label: "Nagelstudio — Foto's"
+    folder: "src/content/self-img-service-gallery"
+    create: true
+    delete: true
+    slug: "{{fields.caption}}-{{uuid}}"
+    format: "json"
+    fields:
+      - { label: "Foto", name: "image", widget: "image" }
+      - { label: "Beschrijving (wordt gebruikt als alt-tekst)", name: "caption", widget: "string" }

@@ -1,13 +1,30 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+	title: string;
+	description?: string;
+	noindex?: boolean;
+}
+
+const {
+	title,
+	description = siteConfig.seo.defaultDescription,
+	noindex = false,
+} = Astro.props;
+---
 
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/XANDR/favicon.svg" />
-		<link rel="icon" href="/XANDR/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
 	</head>
 	<body>
 		<slot />
